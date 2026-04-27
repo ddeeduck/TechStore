@@ -1,0 +1,146 @@
+.deals-page__header {
+  margin-bottom: 32px;
+  padding-top: 32px;
+}
+
+.deals-page__header-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.deals-page__title {
+  font-size: 30px;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.deals-page__subtitle {
+  font-size: 16px;
+  color: #4b5563;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.deals-page__banner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 32px;
+  border-radius: 8px;
+  background: linear-gradient(to right, #2563eb, #9333ea);
+  color: #fff;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 768px) {
+  .deals-page__banner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+.deals-page__banner-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 8px 0;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.deals-page__banner-text {
+  color: #dbeafe;
+  font-size: 16px;
+  margin: 0;
+}
+
+.deals-page__banner-timer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.deals-page__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .deals-page__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 992px) {
+  .deals-page__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.deals-page__card-wrapper {
+  position: relative;
+}
+
+.deals-page__discount-badge {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  z-index: 10;
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #dc2626;
+  color: #fff;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.deals-page__rating {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 12px;
+}
+
+.deals-page__rating-value {
+  font-size: 14px;
+  color: #4b5563;
+  margin-left: 8px;
+}
+
+.deals-page__cta {
+  margin-top: 48px;
+  text-align: center;
+  padding-bottom: 48px;
+}
+
+.deals-page__cta-text {
+  color: #4b5563;
+  margin-bottom: 16px;
+  font-size: 16px;
+}
+
+.deals-page__cta-btn {
+  padding: 12px 32px;
+  font-size: 16px;
+}
+
+.deals-page__cta {
+  margin-top: 48px;
+  text-align: center;
+  padding-bottom: 48px;
+}
