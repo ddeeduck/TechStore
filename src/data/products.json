@@ -1,0 +1,164 @@
+[
+  {
+    "id": 1,
+    "title": "Premium Wireless Headphones",
+    "price": 299.99,
+    "rating": 5,
+    "category": "Audio",
+    "image": "https://images.unsplash.com/photo-1760708368699-69cb9ed56f52?w=400",
+    "images": [
+      "https://images.unsplash.com/photo-1760708368699-69cb9ed56f52?w=600",
+      "https://images.unsplash.com/photo-1760708368699-69cb9ed56f52?w=600",
+      "https://images.unsplash.com/photo-1760708368699-69cb9ed56f52?w=600"
+    ],
+    "description": "Experience immersive audio with our premium wireless headphones. Featuring advanced noise cancellation, 40-hour battery life, and studio-quality sound. Perfect for music enthusiasts and professionals who demand the best audio experience.",
+    "highlights": [
+      {"label": "Battery Life:", "value": "40 hours"},
+      {"label": "Connectivity:", "value": "Bluetooth 5.3"},
+      {"label": "Noise Cancellation:", "value": "Active ANC"}
+    ],
+    "specs": [
+      {"label": "Driver Size", "value": "40mm"},
+      {"label": "Frequency Response", "value": "20Hz-20kHz"},
+      {"label": "Battery Life", "value": "40 hours"},
+      {"label": "Bluetooth", "value": "5.3"},
+      {"label": "Noise Cancellation", "value": "Active ANC"},
+      {"label": "Weight", "value": "250g"}
+    ]
+  },
+  {
+    "id": 2,
+    "title": "Professional Laptop Pro",
+    "price": 1899.99,
+    "rating": 4.5,
+    "category": "Computers",
+    "image": "https://images.unsplash.com/photo-1673431738089-c4fc9c2e96a7?w=400",
+    "images": [
+      "https://images.unsplash.com/photo-1673431738089-c4fc9c2e96a7?w=600",
+      "https://images.unsplash.com/photo-1673431738089-c4fc9c2e96a7?w=600",
+      "https://images.unsplash.com/photo-1673431738089-c4fc9c2e96a7?w=600"
+    ],
+    "description": "Powerful performance meets sleek design in this professional laptop. Equipped with the latest processor, stunning display, and all-day battery life. Ideal for creative professionals and power users.",
+    "highlights": [
+      {"label": "Processor:", "value": "Intel Core i9"},
+      {"label": "RAM:", "value": "32GB DDR5"},
+      {"label": "Storage:", "value": "1TB SSD"}
+    ],
+    "specs": [
+      {"label": "Processor", "value": "Intel Core i9"},
+      {"label": "RAM", "value": "32GB DDR5"},
+      {"label": "Storage", "value": "1TB SSD"},
+      {"label": "Display", "value": "16-inch 4K OLED"},
+      {"label": "Graphics", "value": "RTX 4070"},
+      {"label": "Battery", "value": "12 hours"}
+    ]
+  },
+  {
+    "id": 3,
+    "title": "Smart Fitness Watch Ultra",
+    "price": 449.99,
+    "rating": 4,
+    "category": "Wearables",
+    "image": "https://images.unsplash.com/photo-1665860455418-017fa50d29bc?w=400",
+    "images": [
+      "https://images.unsplash.com/photo-1665860455418-017fa50d29bc?w=600",
+      "https://images.unsplash.com/photo-1665860455418-017fa50d29bc?w=600",
+      "https://images.unsplash.com/photo-1665860455418-017fa50d29bc?w=600"
+    ],
+    "description": "Track your fitness goals with precision and style. Features advanced health monitoring, GPS tracking, and a vibrant always-on display. Water-resistant and built for active lifestyles.",
+    "highlights": [
+      {"label": "Display:", "value": "1.9\" AMOLED"},
+      {"label": "Battery Life:", "value": "7 days"},
+      {"label": "Water Resistance:", "value": "50m"}
+    ],
+    "specs": [
+      {"label": "Display", "value": "1.9\" AMOLED"},
+      {"label": "Battery Life", "value": "7 days"},
+      {"label": "Water Resistance", "value": "50m"},
+      {"label": "Sensors", "value": "Heart rate, SpO2, GPS"},
+      {"label": "Compatibility", "value": "iOS & Android"},
+      {"label": "Weight", "value": "52g"}
+    ]
+  },
+  {
+    "id": 4,
+    "title": "Professional DSLR Camera",
+    "price": 2499.99,
+    "rating": 5,
+    "category": "Photography",
+    "image": "https://images.unsplash.com/photo-1532272278764-53cd1fe53f72?w=400",
+    "images": [
+      "https://images.unsplash.com/photo-1532272278764-53cd1fe53f72?w=600",
+      "https://images.unsplash.com/photo-1532272278764-53cd1fe53f72?w=600",
+      "https://images.unsplash.com/photo-1532272278764-53cd1fe53f72?w=600"
+    ],
+    "description": "Capture stunning images with this professional-grade DSLR camera. Features a full-frame sensor, 4K video recording, and exceptional low-light performance. Perfect for serious photographers and videographers.",
+    "highlights": [
+      {"label": "Sensor:", "value": "45MP Full-Frame"},
+      {"label": "Video:", "value": "4K 60fps"},
+      {"label": "ISO Range:", "value": "100-51200"}
+    ],
+    "specs": [
+      {"label": "Sensor", "value": "45MP Full-Frame CMOS"},
+      {"label": "Video", "value": "4K 60fps"},
+      {"label": "ISO Range", "value": "100-51200"},
+      {"label": "Autofocus", "value": "153-point AF"},
+      {"label": "Storage", "value": "Dual CFexpress/SD"},
+      {"label": "Weight", "value": "1.2kg"}
+    ]
+  },
+  {
+    "id": 5,
+    "title": "Portable Bluetooth Speaker",
+    "price": 129.99,
+    "rating": 3.5,
+    "category": "Audio",
+    "image": "https://images.unsplash.com/photo-1674303324806-7018a739ed11?w=400",
+    "images": [
+      "https://images.unsplash.com/photo-1674303324806-7018a739ed11?w=600",
+      "https://images.unsplash.com/photo-1674303324806-7018a739ed11?w=600",
+      "https://images.unsplash.com/photo-1674303324806-7018a739ed11?w=600"
+    ],
+    "description": "Take your music anywhere with this powerful portable speaker. Delivers rich, immersive sound with deep bass. Waterproof design perfect for outdoor adventures and pool parties.",
+    "highlights": [
+      {"label": "Output Power:", "value": "20W"},
+      {"label": "Battery Life:", "value": "15 hours"},
+      {"label": "Water Rating:", "value": "IPX7"}
+    ],
+    "specs": [
+      {"label": "Output Power", "value": "20W"},
+      {"label": "Battery Life", "value": "15 hours"},
+      {"label": "Water Rating", "value": "IPX7"},
+      {"label": "Bluetooth", "value": "5.2"},
+      {"label": "Range", "value": "30 meters"},
+      {"label": "Charging", "value": "USB-C"}
+    ]
+  },
+  {
+    "id": 6,
+    "title": "Ultra-Thin Tablet Pro",
+    "price": 799.99,
+    "rating": 4.5,
+    "category": "Tablets",
+    "image": "https://images.unsplash.com/photo-1740637977676-c8040b41dc7a?w=400",
+    "images": [
+      "https://images.unsplash.com/photo-1740637977676-c8040b41dc7a?w=600",
+      "https://images.unsplash.com/photo-1740637977676-c8040b41dc7a?w=600",
+      "https://images.unsplash.com/photo-1740637977676-c8040b41dc7a?w=600"
+    ],
+    "description": "Experience productivity and entertainment on a stunning display. This ultra-thin tablet features powerful performance, all-day battery, and support for stylus input. Perfect for work and play.",
+    "highlights": [
+      {"label": "Display:", "value": "12.9\" Liquid Retina"},
+      {"label": "Processor:", "value": "M2 Chip"},
+      {"label": "Storage:", "value": "256GB"}
+    ],
+    "specs": [
+      {"label": "Display", "value": "12.9\" Liquid Retina"},
+      {"label": "Processor", "value": "M2 Chip"},
+      {"label": "Storage", "value": "256GB"},
+      {"label": "RAM", "value": "8GB"},
+      {"label": "Battery", "value": "10 hours"},
+      {"label": "Weight", "value": "680g"}
+    ]
+  }
+]
