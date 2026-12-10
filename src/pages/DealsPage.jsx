@@ -1,10 +1,19 @@
-// pages/DealsPage.jsx
 import '../css/DealsPage.css';
-import products from '../data/products.json';
+import { useState, useEffect } from 'react';
+import { apiRequest } from '../api/client';
 
 function DealsPage() {
+  const [deals, setDeals] = useState([]);
+  const [loading, setLoading] = useState(true);
 
-  const deals = products.filter(p => [1, 2, 3, 4].includes(p.id));
+  useEffect(() => {
+    apiRequest('/products?limit=4')
+      .then((data) => {
+        setDeals(data.items || []);
+      })
+      .catch(console.error)
+      .finally(() => setLoading(false));
+  }, []);
 
   const renderStars = (rating) => {
     const stars = [];
@@ -78,31 +87,33 @@ function DealsPage() {
           </div>
         </div>
 
-        <div className="deals-page__grid">
-          
-          {deals.map((product) => (
-            <div key={product.id} className="deals-page__card-wrapper">
-              <span className="deals-page__discount-badge">{product.discount || "Save 20%"}</span>
-              <a href={`/product/${product.id}`} className="product-card">
-                <div className="product-card__img">
-                  <img src={product.image} alt={product.title} />
-                </div>
-                <div className="product-card__body">
-                  <h3 className="product-card__title">{product.title}</h3>
-                  <div className="deals-page__rating">
-                    {renderStars(product.rating)}
-                    <span className="deals-page__rating-value">({product.rating})</span>
+        {loading ? (
+          <p>Loading deals...</p>
+        ) : (
+          <div className="deals-page__grid">
+            {deals.map((product) => (
+              <div key={product.id} className="deals-page__card-wrapper">
+                <span className="deals-page__discount-badge">Save 20%</span>
+                <a href={`/product/${product.id}`} className="product-card">
+                  <div className="product-card__img">
+                    <img src={product.images?.[0]} alt={product.title} />
                   </div>
-                  <div className="product-card__footer">
-                    <span className="product-card__price">${product.price}</span>
-                    <span className="product-card__category">{product.category}</span>
+                  <div className="product-card__body">
+                    <h3 className="product-card__title">{product.title}</h3>
+                    <div className="deals-page__rating">
+                      {renderStars(product.rating)}
+                      <span className="deals-page__rating-value">({product.rating})</span>
+                    </div>
+                    <div className="product-card__footer">
+                      <span className="product-card__price">${product.price}</span>
+                      <span className="product-card__category">In stock: {product.stock_quantity}</span>
+                    </div>
                   </div>
-                </div>
-              </a>
-            </div>
-          ))}
-
-        </div>
+                </a>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="deals-page__cta">
           <p className="deals-page__cta-text">Want to see more products?</p>

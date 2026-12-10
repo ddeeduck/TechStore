@@ -274,3 +274,79 @@ textarea {
   line-height: inherit;
   color: inherit;
 }
+
+@media (max-width: 991px) {
+  .home-page__sidebar {
+    display: none;
+  }
+  
+  .home-page__filter-btn {
+    display: flex;
+  }
+}
+
+/* ===== ПРИНУДИТЕЛЬНАЯ АДАПТАЦИЯ ===== */
+@media (max-width: 991px) {
+  .home-page__sidebar {
+    display: none !important;
+  }
+  
+  .home-page__filter-btn {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 992px) {
+  .home-page__sidebar {
+    display: block !important;
+  }
+  
+  .home-page__filter-btn {
+    display: none !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .header__nav {
+    display: none !important;
+  }
+  
+  .header__burger {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .header__burger {
+    display: none !important;
+  }
+  
+  .header__nav {
+    display: flex !important;
+  }
+}
+
+html {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  min-width: 320px;
+}
+
+#root {
+  overflow-x: hidden;
+  width: 100%;
+}
+
+@media (max-width: 991px) {
+  .home-page__sidebar {
+    display: none !important;
+  }
+  .home-page__filter-btn {
+    display: flex !important;
+  }
+}

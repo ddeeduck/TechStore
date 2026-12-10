@@ -1,26 +1,43 @@
 import '../css/Header.css';
 import { useState, useEffect, useRef } from 'react';
-import products from '../data/products.json';
+import { apiRequest, getToken, getUser } from '../api/client';
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartCount, setCartCount] = useState(0);
+  const [user, setUser] = useState(getUser());
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const searchInputRef = useRef(null);
   const searchRef = useRef(null);
 
-  useEffect(() => {
-    const updateCount = () => {
-      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
-      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const fetchCartCount = async () => {
+    if (!getToken()) {
+      setCartCount(0);
+      return;
+    }
+    try {
+      const cart = await apiRequest('/cart');
+      const count = (cart.items || []).reduce((sum, item) => sum + item.quantity, 0);
       setCartCount(count);
+    } catch {
+      setCartCount(0);
+    }
+  };
+
+  useEffect(() => {
+    fetchCartCount();
+    const handleAuth = () => {
+      setUser(getUser());
+      fetchCartCount();
     };
-    
-    updateCount();
-    window.addEventListener('cart-updated', updateCount);
-    return () => window.removeEventListener('cart-updated', updateCount);
+    window.addEventListener('cart-updated', fetchCartCount);
+    window.addEventListener('auth-updated', handleAuth);
+    return () => {
+      window.removeEventListener('cart-updated', fetchCartCount);
+      window.removeEventListener('auth-updated', handleAuth);
+    };
   }, []);
 
   useEffect(() => {
@@ -39,17 +56,18 @@ function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleSearch = (query) => {
+  const handleSearch = async (query) => {
     setSearchQuery(query);
     if (query.trim() === '') {
       setSearchResults([]);
       return;
     }
-    const filtered = products.filter(p => 
-      p.title.toLowerCase().includes(query.toLowerCase()) ||
-      p.category.toLowerCase().includes(query.toLowerCase())
-    ).slice(0, 5);
-    setSearchResults(filtered);
+    try {
+      const data = await apiRequest(`/products?search=${encodeURIComponent(query)}&limit=5`);
+      setSearchResults(data.items || []);
+    } catch {
+      setSearchResults([]);
+    }
   };
 
   return (
@@ -69,11 +87,12 @@ function Header() {
             <a className="header__nav-link" href="/categories">Categories</a>
             <a className="header__nav-link" href="/deals">Deals</a>
             <a className="header__nav-link" href="/about">About</a>
+            <a className="header__nav-link" href="/auth">{user ? user.email.split('@')[0] : 'Sign In'}</a>
           </nav>
 
           <div className="header__actions">
-            <button 
-              className="header__icon-btn" 
+            <button
+              className="header__icon-btn"
               aria-label="Search"
               onClick={() => setSearchOpen(!searchOpen)}
             >
@@ -116,7 +135,7 @@ function Header() {
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.3-4.3" />
               </svg>
-              <input 
+              <input
                 ref={searchInputRef}
                 type="text"
                 className="header__search-input"
@@ -124,30 +143,30 @@ function Header() {
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
               />
-              <button 
+              <button
                 className="header__search-close"
                 onClick={() => setSearchOpen(false)}
                 aria-label="Close search"
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"/>
-                  <line x1="6" y1="6" x2="18" y2="18"/>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
                 </svg>
               </button>
             </div>
             {searchResults.length > 0 && (
               <div className="header__search-results">
                 {searchResults.map(product => (
-                  <a 
-                    key={product.id} 
-                    href={`/product/${product.id}`} 
+                  <a
+                    key={product.id}
+                    href={`/product/${product.id}`}
                     className="header__search-result-item"
                     onClick={() => setSearchOpen(false)}
                   >
-                    <img src={product.image} alt={product.title} />
+                    <img src={product.images?.[0]} alt={product.title} />
                     <div>
                       <p className="header__search-result-title">{product.title}</p>
-                      <p className="header__search-result-category">{product.category} — ${product.price}</p>
+                      <p className="header__search-result-category">${product.price}</p>
                     </div>
                   </a>
                 ))}
@@ -167,9 +186,9 @@ function Header() {
             <a className="header__mobile-link" href="/categories" onClick={() => setMenuOpen(false)}>Categories</a>
             <a className="header__mobile-link" href="/deals" onClick={() => setMenuOpen(false)}>Deals</a>
             <a className="header__mobile-link" href="/about" onClick={() => setMenuOpen(false)}>About</a>
+            <a className="header__mobile-link" href="/auth" onClick={() => setMenuOpen(false)}>{user ? 'Account' : 'Sign In'}</a>
           </nav>
         )}
-
       </div>
     </header>
   );

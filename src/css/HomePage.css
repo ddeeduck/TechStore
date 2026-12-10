@@ -333,3 +333,35 @@
   color: #4b5563;
   margin-left: 8px;
 }
+
+@media (max-width: 1024px) {
+  .home-page__products {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .home-page__toolbar {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .home-page__toolbar-right {
+    width: 100%;
+  }
+  
+  .home-page__sort-select {
+    flex: 1;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page__products {
+    grid-template-columns: 1fr;
+  }
+  
+  .home-page__header h1 {
+    font-size: 24px;
+  }
+}
