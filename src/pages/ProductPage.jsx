@@ -1,11 +1,13 @@
 import '../css/ProductPage.css';
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { apiRequest, getToken } from '../api/client';
+import { apiRequest, getToken, getUser } from '../api/client';
 
 function ProductPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const user = getUser();
+
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [currentImage, setCurrentImage] = useState(0);
@@ -13,9 +15,25 @@ function ProductPage() {
   const [accordionOpen, setAccordionOpen] = useState(true);
   const [addedMsg, setAddedMsg] = useState('');
 
+  // Состояния для редактирования товара (только для admin)
+  const [isEditing, setIsEditing] = useState(false);
+  const [editTitle, setEditTitle] = useState('');
+  const [editPrice, setEditPrice] = useState('');
+  const [editRating, setEditRating] = useState('');
+  const [editStock, setEditStock] = useState('');
+  const [editDescription, setEditDescription] = useState('');
+  const [saving, setSaving] = useState(false);
+
   useEffect(() => {
     apiRequest(`/products/${id}`)
-      .then((data) => setProduct(data))
+      .then((data) => {
+        setProduct(data);
+        setEditTitle(data.title);
+        setEditPrice(String(data.price));
+        setEditRating(String(data.rating));
+        setEditStock(String(data.stock_quantity));
+        setEditDescription(data.description);
+      })
       .catch(() => setProduct(null))
       .finally(() => setLoading(false));
   }, [id]);
@@ -38,6 +56,29 @@ function ProductPage() {
       </div>
     );
   }
+
+  const handleSaveEdit = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const updated = await apiRequest(`/products/${product.id}`, {
+        method: 'PATCH',
+        body: JSON.stringify({
+          title: editTitle,
+          price: Number(editPrice),
+          rating: Number(editRating),
+          stock_quantity: Number(editStock),
+          description: editDescription,
+        }),
+      });
+      setProduct(updated);
+      setIsEditing(false);
+    } catch (err) {
+      alert(err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const addToCart = async () => {
     if (!getToken()) {
@@ -143,6 +184,44 @@ function ProductPage() {
                 </div>
               </div>
             </div>
+
+            {user?.role === 'admin' && (
+              <div style={{ marginTop: '20px', paddingTop: '16px', borderTop: '1px solid #e5e7eb' }}>
+                {!isEditing ? (
+                  <button
+                    onClick={() => setIsEditing(true)}
+                    style={{
+                      padding: '10px 16px',
+                      background: '#f59e0b',
+                      color: '#fff',
+                      border: 'none',
+                      borderRadius: '8px',
+                      fontWeight: '600',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Edit Product (Admin)
+                  </button>
+                ) : (
+                  <form onSubmit={handleSaveEdit} style={{ display: 'flex', flexDirection: 'column', gap: '10px', background: '#f9fafb', padding: '16px', borderRadius: '12px' }}>
+                    <h3 style={{ margin: 0, fontSize: '16px' }}>Редактирование товара</h3>
+                    <input type="text" value={editTitle} onChange={(e) => setEditTitle(e.target.value)} required placeholder="Название" style={{ padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
+                    <input type="number" step="0.01" value={editPrice} onChange={(e) => setEditPrice(e.target.value)} required placeholder="Цена" style={{ padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
+                    <input type="number" step="0.1" min="1" max="5" value={editRating} onChange={(e) => setEditRating(e.target.value)} required placeholder="Рейтинг" style={{ padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
+                    <input type="number" value={editStock} onChange={(e) => setEditStock(e.target.value)} required placeholder="Остаток на складе" style={{ padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
+                    <textarea value={editDescription} onChange={(e) => setEditDescription(e.target.value)} required rows={3} placeholder="Описание" style={{ padding: '8px', borderRadius: '6px', border: '1px solid #d1d5db' }} />
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                      <button type="submit" disabled={saving} style={{ padding: '8px 16px', background: '#10b981', color: '#fff', border: 'none', borderRadius: '6px', fontWeight: '600', cursor: 'pointer' }}>
+                        {saving ? 'Saving...' : 'Save Changes'}
+                      </button>
+                      <button type="button" onClick={() => setIsEditing(false)} style={{ padding: '8px 16px', background: '#6b7280', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+                        Cancel
+                      </button>
+                    </div>
+                  </form>
+                )}
+              </div>
+            )}
           </div>
         </div>
       </div>
